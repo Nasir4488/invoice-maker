@@ -1,0 +1,560 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../models/invoice_template.dart';
+
+class CreateInvoice extends StatefulWidget {
+  const CreateInvoice({super.key});
+
+  @override
+  State<CreateInvoice> createState() => _CreateInvoiceState();
+}
+
+class _CreateInvoiceState extends State<CreateInvoice> {
+  // Sample invoice template data
+  final List<InvoiceTemplate> templates = [
+    InvoiceTemplate(
+      id: 1,
+      name: "Modern Professional",
+      description: "Clean corporate design",
+      color: Colors.blue,
+      iconPath: "assets/icons/folder.png",
+    ),
+    InvoiceTemplate(
+      id: 2,
+      name: "Creative Agency",
+      description: "Vibrant creative design",
+      color: Colors.purple,
+      iconPath: "assets/icons/folder.png",
+    ),
+    InvoiceTemplate(
+      id: 3,
+      name: "Minimalist Clean",
+      description: "Simple elegant design",
+      color: Colors.green,
+      iconPath: "assets/icons/folder.png",
+    ),
+    InvoiceTemplate(
+      id: 4,
+      name: "Tech Startup",
+      description: "Modern tech design",
+      color: Colors.orange,
+      iconPath: "assets/icons/folder.png",
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // ✅ Enhanced AppBar
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.black,
+        title: ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (bounds) => LinearGradient(
+            colors: [Colors.blue[600]!, Colors.purple[600]!],
+          ).createShader(bounds),
+          child: Text(
+            "Invoice Pro",
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              letterSpacing: -1,
+              fontSize: 26,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        centerTitle: true,
+      ),
+
+      // ✅ Improved Body Layout
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ✅ Header Section
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Create New Invoice",
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      "Choose a template to get started",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey[600],
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // ✅ Templates Grid
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 0.85, // Adjust height ratio
+                  ),
+                  itemCount: templates.length,
+                  itemBuilder: (context, index) {
+                    return _buildTemplateCard(templates[index]);
+                  },
+                ),
+              ),
+
+              // ✅ Bottom Action Button
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Navigate to blank invoice creation
+                    _showCreateBlankInvoiceDialog();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.grey[100],
+                    foregroundColor: Colors.black87,
+                    elevation: 0,
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(color: Colors.grey[300]!),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.add_circle_outline, size: 20),
+                      SizedBox(width: 8),
+                      Text(
+                        "Create Blank Invoice",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ✅ Enhanced Template Card Widget
+  Widget _buildTemplateCard(InvoiceTemplate template) {
+    return GestureDetector(
+      onTap: () => _onTemplateSelected(template),
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+              spreadRadius: 0,
+            ),
+          ],
+          border: Border.all(
+            color: Colors.grey[200]!,
+            width: 1,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Column(
+            children: [
+              // ✅ Template Preview Section
+              Expanded(
+                flex: 3,
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        template.color.withOpacity(0.1),
+                        template.color.withOpacity(0.05),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // ✅ Template Icon/Image
+                      Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: template.color.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Image.asset(
+                          template.iconPath,
+                          width: 32,
+                          height: 32,
+                          color: template.color,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Icon(
+                              Icons.description,
+                              size: 32,
+                              color: template.color,
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 12),
+                      // ✅ Preview Lines (simulating document)
+                      Column(
+                        children: [
+                          Container(
+                            width: 80,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: template.color.withOpacity(0.6),
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Container(
+                            width: 60,
+                            height: 2,
+                            decoration: BoxDecoration(
+                              color: template.color.withOpacity(0.4),
+                              borderRadius: BorderRadius.circular(1),
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Container(
+                            width: 70,
+                            height: 2,
+                            decoration: BoxDecoration(
+                              color: template.color.withOpacity(0.4),
+                              borderRadius: BorderRadius.circular(1),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // ✅ Template Info Section
+              Expanded(
+                flex: 2,
+                child: Container(
+                  padding: EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        template.name,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        template.description,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[600],
+                          fontWeight: FontWeight.w400,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ✅ Handle Template Selection
+  void _onTemplateSelected(InvoiceTemplate template) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
+        ),
+        padding: EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            SizedBox(height: 20),
+            Text(
+              template.name,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              template.description,
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[600],
+              ),
+            ),
+            SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text("Cancel"),
+                  ),
+                ),
+                SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _createInvoiceWithTemplate(template);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: template.color,
+                    ),
+                    child: Text("Use Template"),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ✅ Create Blank Invoice Dialog
+  void _showCreateBlankInvoiceDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Create Blank Invoice"),
+        content: Text("Start with a blank invoice template?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _createBlankInvoice();
+            },
+            child: Text("Create"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ✅ Handle Actions
+  void _createInvoiceWithTemplate(InvoiceTemplate template) {
+    // Navigate to invoice creation with selected template
+    Get.snackbar(
+      "Template Selected",
+      "Creating invoice with ${template.name}",
+      backgroundColor: template.color.withOpacity(0.1),
+      colorText: template.color,
+    );
+  }
+
+  void _createBlankInvoice() {
+    // Navigate to blank invoice creation
+    Get.snackbar(
+      "Blank Invoice",
+      "Creating blank invoice",
+      backgroundColor: Colors.grey[100],
+      colorText: Colors.black87,
+    );
+  }
+}
+
+// ✅ Invoice Template Model
+
+
+// Alternative simpler version if you prefer minimal changes
+class CreateInvoiceSimple extends StatefulWidget {
+  const CreateInvoiceSimple({super.key});
+
+  @override
+  State<CreateInvoiceSimple> createState() => _CreateInvoiceSimpleState();
+}
+
+class _CreateInvoiceSimpleState extends State<CreateInvoiceSimple> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (bounds) => LinearGradient(
+            colors: [Colors.blue[600]!, Colors.purple[600]!],
+          ).createShader(bounds),
+          child: Text(
+            "Invoice Pro",
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              letterSpacing: -1,
+              fontSize: 26,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ✅ Header
+            Text(
+              "Choose Template",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              "Select a template to create your invoice",
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[600],
+              ),
+            ),
+            SizedBox(height: 20),
+
+            // ✅ Simple Grid
+            Expanded(
+              child: GridView.count(
+                crossAxisCount: 2,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 1.0,
+                children: [
+                  for(var i = 0; i < 4; i++)
+                    _buildSimpleCard(i),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSimpleCard(int index) {
+    final colors = [Colors.blue, Colors.purple, Colors.green, Colors.orange];
+    final names = ["Professional", "Creative", "Minimalist", "Modern"];
+
+    return GestureDetector(
+      onTap: () {
+        Get.snackbar("Template", "Selected ${names[index]}");
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                color: colors[index].withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Image.asset(
+                "assets/icons/folder.png",
+                width: 32,
+                height: 32,
+                color: colors[index],
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.description,
+                    size: 32,
+                    color: colors[index],
+                  );
+                },
+              ),
+            ),
+            SizedBox(height: 12),
+            Text(
+              names[index],
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,72 @@
+name: invoice_maker
+description: "Professional Invoice Maker with Firebase Backend"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # PDF Generation
+  pdf: ^3.10.4
+  path_provider: ^2.1.1
+  open_file: ^3.3.2
+  permission_handler: ^11.0.1
+
+  # State Management
+  get: ^4.6.6
+
+  shared_preferences: ^2.2.2  # For device ID and user preferences
+
+  # Firebase (Use specific versions for stability)
+  firebase_core: ^2.25.4
+  firebase_auth: ^4.17.4
+  firebase_storage: ^11.6.0
+  cloud_firestore: ^4.15.5
+
+  # Device Information (for device-based user ID)
+  device_info_plus: ^9.1.2
+  crypto: ^3.0.3  # For hashing device ID
+
+  # Fonts & UI
+  google_fonts: ^6.1.0
+
+
+  # Optional: Image Picker (for profile pictures/logos)
+  image_picker: ^1.0.7
+
+  # Optional: Email/URL launching
+  url_launcher: ^6.2.4
+
+  # File operations
+  share_plus: ^7.2.1
+  file_picker: ^8.0.0
+
+  # Optional: QR Code (for backup codes)
+  # qr_flutter: ^4.1.0
+  # qr_code_scanner: ^1.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0  # Add this for better code quality
+  device_preview: ^1.3.1  # For testing on different device sizes
+  flutter_launcher_icons: ^0.13.1  # For generating app icons
+
+flutter:
+  assets:
+    - assets/icons/
+    - assets/images/  # Add this for any images you might need
+  uses-material-design: true
+
+  # Optional: Custom fonts (if not using Google Fonts for everything)
+  # fonts:
+  #   - family: CustomFont
+  #     fonts:
+  #       - asset: fonts/CustomFont-Regular.ttf
+  #       - asset: fonts/CustomFont-Bold.ttf
+  #         weight: 700

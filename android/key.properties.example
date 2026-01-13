@@ -1,0 +1,15 @@
+# This file contains sensitive signing information.
+# DO NOT commit this file to version control!
+# Copy this file to key.properties and fill in your actual values.
+
+storePassword=your_keystore_password
+keyPassword=your_key_password
+keyAlias=your_key_alias
+storeFile=../path/to/your/keystore.jks
+
+# Instructions:
+# 1. Copy this file: cp key.properties.example key.properties
+# 2. Generate a keystore:
+#    keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# 3. Update the values in key.properties with your actual keystore information
+# 4. Add key.properties to .gitignore to keep it secure
